@@ -12,7 +12,7 @@ interface LoadingScreenProps {
 function LoadingScreen({ onReveal, onComplete }: LoadingScreenProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const numberRef = useRef<HTMLSpanElement>(null);
-  const progressRef = useRef<HTMLDivElement>(null);
+  const counterRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -27,8 +27,7 @@ function LoadingScreen({ onReveal, onComplete }: LoadingScreenProps) {
     }
 
     gsap.set(containerRef.current, { yPercent: 0 });
-    gsap.set(numberRef.current, { y: 0, opacity: 1 });
-    gsap.set(progressRef.current, { scaleX: 0 });
+    gsap.set(counterRef.current, { y: 0, opacity: 1 });
 
     const duration = 2150;
     const startedAt = performance.now();
@@ -41,7 +40,6 @@ function LoadingScreen({ onReveal, onComplete }: LoadingScreenProps) {
     const renderProgress = (progress: number) => {
       const value = Math.round(progress * 100);
       if (numberRef.current) numberRef.current.textContent = String(value).padStart(3, "0");
-      if (progressRef.current) progressRef.current.style.transform = `scaleX(${progress})`;
       containerRef.current?.setAttribute("aria-valuenow", String(value));
     };
 
@@ -60,7 +58,7 @@ function LoadingScreen({ onReveal, onComplete }: LoadingScreenProps) {
       onReveal();
 
       exitTimeline = gsap.timeline({ onComplete: completeOnce })
-        .to(numberRef.current, { y: -36, opacity: 0, duration: 0.32, ease: "power3.in" }, "+=.06")
+        .to(counterRef.current, { y: -10, opacity: 0, duration: 0.3, ease: "power3.in" }, "+=.06")
         .to(containerRef.current, { yPercent: -100, duration: 0.95, ease: "expo.inOut" }, "-=.08");
 
       exitFallback = window.setTimeout(completeOnce, 1500);
@@ -94,19 +92,15 @@ function LoadingScreen({ onReveal, onComplete }: LoadingScreenProps) {
       aria-valuemax={100}
       aria-valuenow={0}
     >
-      <div className="loading-art" aria-hidden="true">
-        <Image src="/images/myth/hands.png" alt="" width={1600} height={518} sizes="96vw" unoptimized preload />
-      </div>
       <div className="loading-top mono">
         <span>ÁLVARO LANGA</span>
         <span>PORTFOLIO / 2026</span>
       </div>
-      <div className="loading-counter" aria-hidden="true">
-        <span ref={numberRef}>000</span>
-        <small>%</small>
-      </div>
-      <div className="loading-progress" aria-hidden="true">
-        <div ref={progressRef} className="loading-progress-fill" />
+      <div className="loading-stage">
+        <div className="loading-art" aria-hidden="true">
+          <Image src="/images/myth/hands.png" alt="" width={1600} height={518} sizes="(max-aspect-ratio: 1/1) 175vw, 94vw" unoptimized preload />
+        </div>
+        <p ref={counterRef} className="loading-counter mono" aria-hidden="true"><span ref={numberRef}>000</span><small>%</small></p>
       </div>
     </div>
   );
