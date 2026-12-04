@@ -12,7 +12,6 @@ export default function HeroSection() {
     <section id="hero" className="hero">
       <ul className="hero-social" aria-label={t.footer.contactTitle}>
         <li><a href={SOCIAL_LINKS.x} target="_blank" rel="me noreferrer">X</a></li>
-        <li><a href={SOCIAL_LINKS.linkedin} target="_blank" rel="me noreferrer">LinkedIn</a></li>
         <li><a href={`mailto:${CONTACT_EMAIL}`}>Email</a></li>
       </ul>
       <div className="hero-stage">
@@ -28,13 +27,11 @@ export default function HeroSection() {
         />
         <div className="hero-content">
           <div className="hero-meta">
-            <p className="hero-kicker eyebrow">Portfolio / 2026</p>
             <div className="availability"><i />{t.hero.availability}</div>
             <p className="hero-location"><MapPin size={13} />{t.profile.location}</p>
           </div>
 
           <div className="hero-copy">
-            <p className="hero-chapter mono">I — {t.myth.chapter}</p>
             <h1 className="hero-name display"><span>ÁLVARO</span><span className="hero-outline">LANGA</span></h1>
             <div className="hero-terminal">
               <span className="terminal-prompt" aria-hidden="true">$</span>

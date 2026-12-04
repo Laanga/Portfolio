@@ -65,28 +65,6 @@
   "scan": false
  },
  {
-  "src": "scripts/illustrations/sources/apollo.jpg",
-  "out": "public/images/myth/apollo.png",
-  "crop": [
-   0.03,
-   0.02,
-   0.97,
-   0.7
-  ],
-  "width": 900,
-  "pixel": 2,
-  "mode": "light",
-  "color": [
-   255,
-   255,
-   255
-  ],
-  "gamma": 0.9,
-  "lo": 22,
-  "hi": 99.5,
-  "scan": false
- },
- {
   "src": "scripts/illustrations/sources/hands.jpg",
   "out": "public/images/myth/hands.png",
   "crop": [

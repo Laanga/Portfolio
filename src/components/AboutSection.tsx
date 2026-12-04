@@ -74,6 +74,9 @@ const artificialIntelligence: Technology[] = [
   { name: "n8n", icon: SiN8N },
 ];
 
+// Same order as the first four entries of t.about.professionalSkills
+const skillIcons: IconType[] = [SiReact, SiNodedotjs, SiClaude, SiPython];
+
 export default function AboutSection() {
   const { t } = useLanguage();
   const highlights = t.about.professionalSkills.slice(0, 4);
@@ -91,7 +94,6 @@ export default function AboutSection() {
       <div className="container">
         <div className="about-layout">
           <div className="about-main">
-            <p className="eyebrow">II — {t.about.title}</p>
             <h2 className="section-title about-statement">{t.about.statement}<em>.</em></h2>
             <div className="about-copy body-copy">
               <p>{t.about.description1}</p>
@@ -100,13 +102,15 @@ export default function AboutSection() {
           </div>
         </div>
         <div className="skills-grid">
-          {highlights.map((skill, i) => <article className="skill" key={skill}><span className="mono">0{i + 1}</span><strong>{skill}</strong></article>)}
+          {highlights.map((skill, i) => {
+            const Icon = skillIcons[i];
+            return <article className="skill" key={skill}><span className="skill-icon"><Icon aria-hidden="true" /></span><strong>{skill}</strong></article>;
+          })}
         </div>
       </div>
       <div className="tech-band theme-light">
         <div className="container tech-catalog" aria-label={t.about.stackTitle}>
           <div className="tech-catalog-head">
-            <p className="eyebrow">{t.about.stackTitle}</p>
             <p className="body-copy">{t.about.stackDescription}</p>
           </div>
           <div className="tech-groups">
@@ -115,9 +119,9 @@ export default function AboutSection() {
               { title: t.about.backendStackTitle, items: backend },
               { title: t.about.cloudStackTitle, items: cloud },
               { title: t.about.aiStackTitle, items: artificialIntelligence },
-            ].map((group, index) => (
+            ].map((group) => (
               <section className="tech-group" key={group.title}>
-                <div className="tech-group-title"><span className="mono">0{index + 1}</span><h3>{group.title}</h3></div>
+                <h3 className="tech-group-title">{group.title}</h3>
                 <ul>{group.items.map(({ name, icon: Icon }) => <li key={name}><Icon className="tech-icon" aria-hidden="true" /><span>{name}</span></li>)}</ul>
               </section>
             ))}

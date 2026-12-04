@@ -12,7 +12,6 @@ export const X_HANDLE = "@laanga_xyz";
 
 export const SOCIAL_LINKS = {
   x: "https://x.com/laanga_xyz",
-  linkedin: "https://www.linkedin.com/in/alvaro-langa-dev/",
   github: "https://github.com/Laanga",
 };
 

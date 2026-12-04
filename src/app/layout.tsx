@@ -100,7 +100,7 @@ const jsonLd = {
         "AI-assisted software development",
         "Claude Code",
       ],
-      sameAs: [SOCIAL_LINKS.x, SOCIAL_LINKS.linkedin, SOCIAL_LINKS.github],
+      sameAs: [SOCIAL_LINKS.x, SOCIAL_LINKS.github],
     },
     {
       "@type": "ProfilePage",

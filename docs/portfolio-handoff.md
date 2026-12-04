@@ -12,7 +12,6 @@ Documento de referencia para migrar contenido del portfolio actual a un nuevo di
 
 ## 2. Enlaces principales
 - X (Twitter): https://x.com/laanga_xyz (@laanga_xyz)
-- LinkedIn: https://www.linkedin.com/in/alvaro-langa-dev/
 - GitHub: https://github.com/Laanga
 
 ## 3. Hero (texto principal)

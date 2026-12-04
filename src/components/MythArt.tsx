@@ -9,7 +9,6 @@ const arts = {
   icarus: { src: "/images/myth/icarus.png", width: 1100, height: 1108 },
   daedalus: { src: "/images/myth/daedalus.png", width: 900, height: 1090 },
   forge: { src: "/images/myth/forge.png", width: 1400, height: 1016 },
-  apollo: { src: "/images/myth/apollo.png", width: 900, height: 1166 },
 } as const;
 
 export type ArtName = keyof typeof arts;
@@ -39,9 +38,9 @@ export default function MythArt({ art, className = "", fragments = [], cover = f
           <Image src={asset.src} alt={t.myth.art[art]} width={asset.width} height={asset.height} sizes={sizes} unoptimized preload={priority} />
         )}
       </div>
-      {fragments.map((fragment, index) => (
+      {fragments.map((fragment) => (
         <div className={`myth-frag ${fragment.className}`} key={fragment.className} aria-hidden="true">
-          <span className="myth-frag-bar"><i /><i /><i /><em>FRAG.0{index + 1}</em></span>
+          <span className="myth-frag-bar"><i /><i /><i /><em>FRAG</em></span>
           <span className="myth-frag-view" style={{ backgroundImage: `url(${asset.src})`, backgroundPosition: fragment.at, backgroundSize: fragment.zoom ?? "300% auto" }} />
         </div>
       ))}

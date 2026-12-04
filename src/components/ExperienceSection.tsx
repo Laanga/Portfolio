@@ -12,8 +12,7 @@ export default function ExperienceSection() {
       <div className="experience-watermark" aria-hidden="true">{t.experience.watermark}</div>
       <div className="container">
         <div className="experience-head">
-          <div><p className="eyebrow">III — {t.experience.title}</p><h2 className="section-title">{t.experience.subtitle}</h2></div>
-          <div className="experience-index">01</div>
+          <h2 className="section-title">{t.experience.subtitle}</h2>
         </div>
         <article className="experience-card">
           <div className="experience-role">

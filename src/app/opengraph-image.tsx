@@ -6,7 +6,7 @@ export const alt = "Álvaro Langa — AI Product Engineer en Madrid";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Preview card shown when the site is shared (LinkedIn, WhatsApp, X, Slack...)
+// Preview card shown when the site is shared (X, WhatsApp, Slack...)
 export default async function OpengraphImage() {
   const icarus = await readFile(join(process.cwd(), "public/images/myth/icarus.png"));
   const icarusSrc = `data:image/png;base64,${icarus.toString("base64")}`;

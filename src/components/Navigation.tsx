@@ -290,10 +290,9 @@ export default function Navigation() {
       <div ref={languageTransitionRef} className="language-transition" aria-hidden="true" />
       {open && (
         <div ref={menuRef} id="mobile-menu" className="mobile-menu" role="dialog" aria-modal="true" aria-label={t.navigation.menuAriaLabel}>
-          <div>{items.map((item, i) => <button type="button" key={item.id} onClick={(event) => animateMobileNavigation(event.currentTarget, item.id)}><span className="mobile-nav-content"><small>0{i + 1}</small><span>{item.label}</span></span></button>)}</div>
+          <div>{items.map((item) => <button type="button" key={item.id} onClick={(event) => animateMobileNavigation(event.currentTarget, item.id)}><span className="mobile-nav-content">{item.label}</span></button>)}</div>
           <ul className="mobile-social" aria-label={t.footer.contactTitle}>
             <li><a href={SOCIAL_LINKS.x} target="_blank" rel="me noreferrer">X</a></li>
-            <li><a href={SOCIAL_LINKS.linkedin} target="_blank" rel="me noreferrer">LinkedIn</a></li>
             <li><a href={`mailto:${CONTACT_EMAIL}`}>Email</a></li>
           </ul>
           <button type="button" className="mobile-language" onClick={(event) => animateLanguageChange(event.currentTarget, mobileLanguageRef.current, 10)} aria-label={t.navigation.switchLanguageAriaLabel}>

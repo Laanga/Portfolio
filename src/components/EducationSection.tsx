@@ -8,7 +8,6 @@ export default function EducationSection() {
   return (
     <section id="education" className="education theme-light">
       <div className="container education-row">
-        <p className="eyebrow">V — {t.education.title}</p>
         <div><h2>{t.education.degree.title}</h2><p className="mono education-place">{t.education.degree.institution}<br />{t.education.degree.location}</p></div>
         <div className="education-meta">
           <time className="mono">{t.education.degree.date}</time>

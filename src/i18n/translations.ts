@@ -78,7 +78,6 @@ export const es = {
     selectedLine1: "TRABAJO",
     selectedLine2: "SELECCIONADO",
     introDescription: "Tres productos que muestran cómo resuelvo retos de interfaz, datos, APIs y arquitectura.",
-    projectLabel: "PROYECTO",
     viewDemo: "Ver web",
     viewCode: "Ver código",
     projectsList: [
@@ -121,33 +120,21 @@ export const es = {
     title: "¿Hablamos?",
     description: "Abierto a nuevas oportunidades en equipos de producto y desarrollo.",
     email: "alvarolanga04@gmail.com",
-    contactLabel: "Contacto",
-    role: "Desarrollador de Software",
-    locationLabel: "MADRID / ESPAÑA",
     remoteAvailability: "DISPONIBLE EN REMOTO",
-    ctaLine1: "CONSTRUYAMOS",
-    ctaLine2: "ALGO.",
-    writeMe: "Escríbeme",
-    copyEmail: "Copiar email",
-    copied: "Copiado",
-    terminalCommand: "mail --to",
     indexTitle: "Índice",
     contactTitle: "Contacto",
-    statusTitle: "Estado",
     home: "Inicio",
     backToTop: "Volver arriba",
-    epigraph: "Dédalo construyó unas alas para salir del laberinto. Yo construyo productos para salir de los tuyos.",
     madeIn: "Hecho en Madrid"
   },
 
   // Greek mythology illustrations
   myth: {
-    chapter: "El oficio de Dédalo",
     art: {
       icarus: "Grabado de Ícaro cayendo del cielo, de Hendrick Goltzius (1588)",
       daedalus: "Grabado de Dédalo ajustando las alas a Ícaro antes de enseñarle a volar",
       forge: "Grabado de la fragua de Vulcano, con herreros golpeando el yunque, de Francesco Primaticcio",
-      apollo: "Cabeza esculpida del Apolo de Belvedere"
+      athena: "Grabado de Atenea con lanza y escudo junto al Partenón, sobre un mar de nubes al amanecer"
     }
   }
 } as const;
@@ -232,7 +219,6 @@ export const en = {
     selectedLine1: "SELECTED",
     selectedLine2: "WORK",
     introDescription: "Three products that show how I solve challenges across interfaces, data, APIs and architecture.",
-    projectLabel: "PROJECT",
     viewDemo: "View website",
     viewCode: "View code",
     projectsList: [
@@ -275,33 +261,21 @@ export const en = {
     title: "Let's talk?",
     description: "Open to new opportunities in product and engineering teams.",
     email: "alvarolanga04@gmail.com",
-    contactLabel: "Contact",
-    role: "Software Developer",
-    locationLabel: "MADRID / SPAIN",
     remoteAvailability: "AVAILABLE REMOTELY",
-    ctaLine1: "LET’S BUILD",
-    ctaLine2: "SOMETHING.",
-    writeMe: "Write to me",
-    copyEmail: "Copy email",
-    copied: "Copied",
-    terminalCommand: "mail --to",
     indexTitle: "Index",
     contactTitle: "Contact",
-    statusTitle: "Status",
     home: "Home",
     backToTop: "Back to top",
-    epigraph: "Daedalus built wings to escape the labyrinth. I build products to get you out of yours.",
     madeIn: "Made in Madrid"
   },
 
   // Greek mythology illustrations
   myth: {
-    chapter: "The craft of Daedalus",
     art: {
       icarus: "Engraving of Icarus falling from the sky, by Hendrick Goltzius (1588)",
       daedalus: "Engraving of Daedalus fitting wings to Icarus before teaching him to fly",
       forge: "Engraving of Vulcan's forge, with smiths striking the anvil, by Francesco Primaticcio",
-      apollo: "Sculpted head of the Apollo Belvedere"
+      athena: "Engraving of Athena with spear and shield beside the Parthenon, above a sea of clouds at sunrise"
     }
   }
 } as const;

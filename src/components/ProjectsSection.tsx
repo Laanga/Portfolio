@@ -15,7 +15,7 @@ export default function ProjectsSection() {
     <section id="projects" className="section projects theme-light">
       <div className="container">
         <div className="projects-head">
-          <div><p className="eyebrow">IV — {t.projects.title}</p><h2 className="section-title">{t.projects.selectedLine1}<br />{t.projects.selectedLine2}</h2></div>
+          <h2 className="section-title">{t.projects.selectedLine1}<br />{t.projects.selectedLine2}</h2>
           <p className="body-copy">{t.projects.featuredLabel}. {t.projects.introDescription}</p>
         </div>
         <div className="project-list">
@@ -25,7 +25,6 @@ export default function ProjectsSection() {
                 <Image src={project.image} alt="" fill sizes="(max-width: 900px) 100vw, 55vw" className={project.fit === "cover" ? "object-cover" : "object-contain"} />
               </a>
               <div className="project-info">
-                <p className="project-index mono">{t.projects.projectLabel} 0{i + 1} / 0{projects.length}</p>
                 <h3>{project.title}</h3>
                 <p className="project-desc">{project.description}</p>
                 <ul className="project-tags">{project.tech.map((tech) => <li key={tech}>{tech}</li>)}</ul>
