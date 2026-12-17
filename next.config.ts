@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const isDev = process.env.NODE_ENV === "development";
 
 // Static CSP (no nonces): the page is prerendered, and Next's inline bootstrap
-// scripts plus GSAP's inline styles need 'unsafe-inline'. Everything else,
+// scripts plus React's inline styles need 'unsafe-inline'. Everything else,
 // including Vercel Analytics (/_vercel/insights), is served from our own origin.
 const contentSecurityPolicy = `
   default-src 'self';
@@ -37,8 +37,9 @@ const securityHeaders = [
 const DAKAR_ORIGIN = process.env.DAKAR_ORIGIN ?? "https://historiadeldakar.pages.dev";
 const DELTAZERO_ORIGIN = process.env.DELTAZERO_ORIGIN ?? "https://delta-zero.vercel.app";
 
-// A/B design vote: /a is the current portfolio (src/app/a) and /b the minimal
-// version (repo Laanga/laanga-minimal, built with base "/b/" on Vercel).
+// Earlier designs, kept from the A/B vote on X: /a (the previous blue portfolio, git tag
+// "portfolio-a") now sends people to the home page; /b is still the minimal version
+// (repo Laanga/laanga-minimal, built with base "/b/" on Vercel).
 const MINIMAL_ORIGIN = process.env.MINIMAL_ORIGIN ?? "https://laanga-minimal.vercel.app";
 
 const nextConfig: NextConfig = {
@@ -46,7 +47,10 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   skipTrailingSlashRedirect: true,
   async redirects() {
-    return [{ source: "/proyectos", destination: "/#projects", permanent: false }];
+    return [
+      { source: "/proyectos", destination: "/#projects", permanent: false },
+      { source: "/a", destination: "/", permanent: false },
+    ];
   },
   async rewrites() {
     return [
@@ -65,8 +69,8 @@ const nextConfig: NextConfig = {
         source: "/((?!proyectos/(?:dakar|deltazero)(?:/|$)).*)",
         headers: securityHeaders,
       },
-      // A/B vote pages stay out of search results (the home page is canonical)
-      ...["/a", "/b", "/b/:path*"].map((source) => ({
+      // The archived minimal version stays out of search results (the home page is canonical)
+      ...["/b", "/b/:path*"].map((source) => ({
         source,
         headers: [{ key: "X-Robots-Tag", value: "noindex" }],
       })),

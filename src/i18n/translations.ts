@@ -1,284 +1,229 @@
+// All user-facing copy, in Spanish and English. Both objects must keep the same shape:
+// arrays are read by position (projects, work, education, arts).
+
+const NEURAL_URL = "https://neural.one";
+
+const projectLinks = {
+  dakar: "/proyectos/dakar/",
+  deltazero: "/proyectos/deltazero",
+  kata: "https://katalibrary.vercel.app/",
+};
+
 // Spanish translations
 export const es = {
-  // Navigation
-  navigation: {
-    mainAriaLabel: "Navegación principal",
-    about: "Sobre mí",
-    experience: "Experiencia",
-    education: "Formación",
-    projects: "Proyectos",
-    homeAriaLabel: "Inicio",
-    menuAriaLabel: "Menú",
-    languageLabel: "IDIOMA",
-    switchLanguageLabel: "EN",
-    switchLanguageAriaLabel: "Cambiar idioma a inglés"
+  meta: {
+    loading: "Cargando portfolio",
+    switchLabel: "EN",
+    switchAriaLabel: "Cambiar idioma a inglés",
   },
 
-  // About section
-  about: {
-    title: "Sobre mí",
-    statement: "Construyo productos web reales, con la IA trabajando a mi lado",
-    description1: "Actualmente trabajo como Desarrollador de Software en Neural.ONE, desarrollando landing pages, aplicaciones web y formatos interactivos para clientes del sector publicitario.",
-    description2: "Mi día a día es React, Next.js, Node.js y Python, con la IA integrada en todo el proceso: uso Claude Code y Codex para planificar, programar, revisar y refactorizar, y he creado skills propias que automatizan el trabajo repetitivo. La IA acelera; las decisiones técnicas y la calidad las sigo controlando yo.",
-    professionalSkillsTitle: "Habilidades Profesionales",
-    stackTitle: "Stack Tecnológico",
-    stackDescription: "Tecnologías con las que diseño, construyo, automatizo y despliego productos digitales completos, con agentes de IA en todo el ciclo.",
-    frontendStackTitle: "Frontend",
-    backendStackTitle: "Backend",
-    cloudStackTitle: "Cloud / DevOps & Tooling",
-    aiStackTitle: "IA y agentes",
-    professionalSkills: [
-      "Interfaces con React y Next.js",
-      "APIs y backend con Node.js",
-      "Desarrollo con agentes de IA",
-      "Automatización con Python",
-      "Tracking y analítica digital",
-      "Despliegue y CI/CD"
-    ]
-  },
-
-  // Experience section
-  experience: {
-    title: "Experiencia",
-    subtitle: "Experiencia profesional",
-    watermark: "TRABAJO",
-    experiences: [
-      {
-        title: "Desarrollador de Software",
-        company: "Neural.ONE",
-        period: "Marzo 2025 - Actualidad",
-        achievements: [
-          "Desarrollo de landing pages y aplicaciones web con React y Node.js, entregadas en ciclos de 1 a 2 semanas con revisión directa del cliente",
-          "Estandarización de la estructura base de banners rich media, reduciendo aproximadamente un 60 % los errores de renderizado",
-          "Automatización del trafficking de campañas con scripts de Python y skills propias de Claude Code (subida de creatividades a S3, montaje de VAST y validación de configuraciones), ahorrando aproximadamente 5 horas semanales de trabajo manual",
-          "Implementación de tracking y analítica para medir conversión y rendimiento de campañas digitales"
-        ]
-      }
-    ]
-  },
-
-  // Education section
-  education: {
-    title: "Formación",
-    subtitle: "Formación académica",
-    degree: {
-      title: "Grado Superior en Desarrollo de Aplicaciones Web",
-      institution: "I.E.S GASPAR MELCHOR DE JOVELLANOS",
-      date: "Septiembre 2023 - Junio 2025",
-      location: "Madrid"
-    },
-    languagesLabel: "Idiomas",
-    languages: "Español nativo · Inglés B2"
-  },
-
-  // Projects section
-  projects: {
-    title: "Proyectos",
-    featuredLabel: "Proyectos destacados",
-    selectedLine1: "TRABAJO",
-    selectedLine2: "SELECCIONADO",
-    introDescription: "Tres productos que muestran cómo resuelvo retos de interfaz, datos, APIs y arquitectura.",
-    viewDemo: "Ver web",
-    viewCode: "Ver código",
-    projectsList: [
-      {
-        title: "Historia del Dakar",
-        description: "Documental interactivo sobre cincuenta años del Rally Dakar en español, inglés y alemán: el texto y las fotos avanzan juntos al hacer scroll, con modo documental automático, mapa de rutas, palmarés completo y línea de tiempo."
-      },
-      {
-        title: "DeltaZero",
-        description: "Panel de análisis de Fórmula 1 con telemetría comparativa de hasta cinco pilotos, mapa de circuito sincronizado y análisis de degradación y estrategia. Arquitectura frontend estática sobre OpenF1 y Jolpica, con cola de peticiones, carga paralela tolerante a fallos y cálculos derivados en el cliente."
-      },
-      {
-        title: "Kata (型)",
-        description: "Plataforma Full Stack para organizar libros, videojuegos, películas y series con autenticación y datos persistidos en Supabase (PostgreSQL). Integra TMDB, IGDB y Google Books y ofrece búsqueda y filtrado inmediato desde el cliente."
-      }
-    ]
-  },
-
-  // Profile
   profile: {
-    jobTitle: "Desarrollador de Software",
+    role: "AI Product Engineer",
     location: "Madrid, España",
-    downloadCV: "Descargar CV",
-    cvPath: "/CV-Alvaro-Langa.pdf",
-    email: "alvarolanga04@gmail.com"
-  },
-
-  // Hero section
-  hero: {
-    description: "Desarrollador Full Stack que trabaja con agentes de IA a diario. Construyo con React, Next.js y Node.js, y uso Claude Code y Codex para llevar ideas a producción más rápido, sin perder el control del código.",
-    contact: "Contacto",
     availability: "Abierto a nuevas oportunidades",
-    roleLine1: "AI PRODUCT",
-    roleLine2: "ENGINEER",
-    terminal: "whoami"
+    cvPath: "/CV-Alvaro-Langa.pdf",
   },
 
-  // Footer
-  footer: {
+  bio: [
+    ["Me gusta llevar una idea a algo que la gente usa de verdad, y hacerlo rápido."],
+    [
+      "Ahora estoy en ",
+      { text: "Neural.ONE", url: NEURAL_URL },
+      ", construyendo webs y formatos interactivos para marcas. Trabajo con agentes de IA en todo el proceso: ellos escriben mucho código; yo decido qué se construye y cuándo está bien hecho.",
+    ],
+  ],
+
+  links: {
+    github: "GitHub",
+    x: "X",
+    email: "Escríbeme",
+    cv: "Descargar CV",
+  },
+
+  sections: {
+    projects: "Proyectos",
+    projectsNote: "Lo último que he construido",
+    work: "Experiencia",
+    education: "Formación",
+  },
+
+  projects: [
+    {
+      id: "dakar",
+      name: "Historia del Dakar",
+      detail: "Documental interactivo sobre 50 años de rally",
+      note: "El texto y las fotos avanzan juntos al hacer scroll, en 3 idiomas.",
+      url: projectLinks.dakar,
+    },
+    {
+      id: "deltazero",
+      name: "DeltaZero",
+      detail: "Telemetría y estrategia de Fórmula 1",
+      note: "Telemetría de hasta 5 pilotos a la vez, con mapa del circuito.",
+      url: projectLinks.deltazero,
+    },
+    {
+      id: "kata",
+      name: "Kata (型)",
+      detail: "Biblioteca de libros, juegos, películas y series",
+      note: "Todo lo que leo, juego y veo en un mismo sitio.",
+      url: projectLinks.kata,
+    },
+  ],
+
+  work: [
+    {
+      id: "neural",
+      name: "Neural.ONE",
+      detail: "Desarrollador de Software",
+      right: "2025 – hoy",
+      url: NEURAL_URL,
+      logo: "/images/work/neural.png",
+      note: "≈5 h/semana ahorradas automatizando el trafficking · −60 % de errores en banners rich media",
+    },
+  ],
+
+  education: [
+    {
+      id: "daw",
+      name: "Grado Superior en DAW",
+      detail: "IES Gaspar Melchor de Jovellanos",
+      right: "2023 – 2025",
+      initials: "IES",
+    },
+    {
+      id: "langs",
+      name: "Idiomas",
+      detail: "Español nativo · Inglés B2",
+      right: "",
+      initials: "Aa",
+    },
+  ],
+
+  contact: {
     title: "¿Hablamos?",
-    description: "Abierto a nuevas oportunidades en equipos de producto y desarrollo.",
-    email: "alvarolanga04@gmail.com",
-    remoteAvailability: "DISPONIBLE EN REMOTO",
-    indexTitle: "Índice",
-    contactTitle: "Contacto",
-    home: "Inicio",
-    backToTop: "Volver arriba",
-    madeIn: "Hecho en Madrid"
+    text: "Abierto a nuevas oportunidades en equipos de producto, también en remoto.",
   },
 
-  // Greek mythology illustrations
-  myth: {
-    art: {
-      icarus: "Grabado de Ícaro cayendo del cielo, de Hendrick Goltzius (1588)",
-      daedalus: "Grabado de Dédalo ajustando las alas a Ícaro antes de enseñarle a volar",
-      forge: "Grabado de la fragua de Vulcano, con herreros golpeando el yunque, de Francesco Primaticcio",
-      athena: "Grabado de Atenea con lanza y escudo junto al Partenón, sobre un mar de nubes al amanecer"
-    }
-  }
-} as const;
+  // Engravings that take turns in the blue panel, in the order of `arts` in MythCycle
+  arts: [
+    { alt: "Grabado de Ícaro cayendo del cielo, de Hendrick Goltzius (1588)", caption: "Ícaro · Goltzius, 1588" },
+    { alt: "Grabado de Dédalo ajustando las alas a Ícaro", caption: "Dédalo e Ícaro" },
+    { alt: "Cabeza del Apolo de Belvedere", caption: "Apolo de Belvedere" },
+  ],
+  athena: "Grabado de Atenea junto al Partenón, sobre las nubes",
+};
 
 // English translations
-export const en = {
-  // Navigation
-  navigation: {
-    mainAriaLabel: "Main navigation",
-    about: "About",
-    experience: "Experience",
-    education: "Education",
-    projects: "Projects",
-    homeAriaLabel: "Home",
-    menuAriaLabel: "Menu",
-    languageLabel: "LANGUAGE",
-    switchLanguageLabel: "ES",
-    switchLanguageAriaLabel: "Switch language to Spanish"
+export const en: typeof es = {
+  meta: {
+    loading: "Loading portfolio",
+    switchLabel: "ES",
+    switchAriaLabel: "Switch language to Spanish",
   },
 
-  // About section
-  about: {
-    title: "About Me",
-    statement: "I build real web products, with AI working alongside me",
-    description1: "I currently work as a Software Developer at Neural.ONE, building landing pages, web applications and interactive formats for clients in the advertising industry.",
-    description2: "My day-to-day is React, Next.js, Node.js and Python, with AI built into the whole process: I use Claude Code and Codex to plan, write, review and refactor code, and I have built my own skills that automate repetitive work. AI speeds things up; technical decisions and quality stay with me.",
-    professionalSkillsTitle: "Professional Skills",
-    stackTitle: "Tech Stack",
-    stackDescription: "Technologies I use to design, build, automate and deploy complete digital products, with AI agents across the whole cycle.",
-    frontendStackTitle: "Frontend",
-    backendStackTitle: "Backend",
-    cloudStackTitle: "Cloud / DevOps & Tooling",
-    aiStackTitle: "AI & Agents",
-    professionalSkills: [
-      "React & Next.js Interfaces",
-      "APIs & Backend with Node.js",
-      "AI Agent-Driven Development",
-      "Python Automation",
-      "Tracking & Digital Analytics",
-      "Deployment & CI/CD"
-    ]
-  },
-
-  // Experience section
-  experience: {
-    title: "Experience",
-    subtitle: "Professional experience",
-    watermark: "WORK",
-    experiences: [
-      {
-        title: "Software Developer",
-        company: "Neural.ONE",
-        period: "March 2025 - Present",
-        achievements: [
-          "Built landing pages and web applications with React and Node.js, delivering in 1 to 2-week cycles with direct client reviews",
-          "Standardized the base structure for rich media banners, reducing rendering issues by approximately 60%",
-          "Automated campaign trafficking with Python scripts and custom Claude Code skills (uploading creatives to S3, building VAST tags and validating configurations), saving approximately 5 hours of manual work per week",
-          "Implemented tracking and analytics to measure conversion and digital campaign performance"
-        ]
-      }
-    ]
-  },
-
-  // Education section
-  education: {
-    title: "Education",
-    subtitle: "Academic background",
-    degree: {
-      title: "Higher Degree in Web Application Development",
-      institution: "I.E.S GASPAR MELCHOR DE JOVELLANOS",
-      date: "September 2023 - June 2025",
-      location: "Madrid"
-    },
-    languagesLabel: "Languages",
-    languages: "Native Spanish · English B2"
-  },
-
-  // Projects section
-  projects: {
-    title: "Projects",
-    featuredLabel: "Featured work",
-    selectedLine1: "SELECTED",
-    selectedLine2: "WORK",
-    introDescription: "Three products that show how I solve challenges across interfaces, data, APIs and architecture.",
-    viewDemo: "View website",
-    viewCode: "View code",
-    projectsList: [
-      {
-        title: "Historia del Dakar",
-        description: "Interactive documentary on fifty years of the Dakar Rally in Spanish, English and German: text and photos advance together as you scroll, with an auto-play documentary mode, route map, full winners list and timeline."
-      },
-      {
-        title: "DeltaZero",
-        description: "Formula 1 analysis dashboard with comparative telemetry for up to five drivers, a synchronized circuit map, and tyre degradation and strategy analysis. Static frontend architecture over OpenF1 and Jolpica, with request queuing, fault-tolerant parallel loading and client-side derived calculations."
-      },
-      {
-        title: "Kata (型)",
-        description: "Full Stack platform for organizing books, video games, movies and series, with authentication and data persisted in Supabase (PostgreSQL). It integrates TMDB, IGDB and Google Books and provides instant client-side search and filtering."
-      }
-    ]
-  },
-
-  // Profile
   profile: {
-    jobTitle: "Software Developer",
+    role: "AI Product Engineer",
     location: "Madrid, Spain",
-    downloadCV: "Download CV",
-    cvPath: "/CV-Alvaro-Langa-EN.pdf",
-    email: "alvarolanga04@gmail.com"
-  },
-
-  // Hero section
-  hero: {
-    description: "Full Stack Developer who works with AI agents every day. I build with React, Next.js and Node.js, and use Claude Code and Codex to take ideas to production faster without losing control of the code.",
-    contact: "Contact",
     availability: "Open to new opportunities",
-    roleLine1: "AI PRODUCT",
-    roleLine2: "ENGINEER",
-    terminal: "whoami"
+    cvPath: "/CV-Alvaro-Langa-EN.pdf",
   },
 
-  // Footer
-  footer: {
+  bio: [
+    ["I like turning an idea into something people actually use, and doing it fast."],
+    [
+      "I'm currently at ",
+      { text: "Neural.ONE", url: NEURAL_URL },
+      ", building websites and interactive formats for brands. I work with AI agents across the whole process: they write a lot of the code; I decide what gets built and when it's done right.",
+    ],
+  ],
+
+  links: {
+    github: "GitHub",
+    x: "X",
+    email: "Email me",
+    cv: "Download CV",
+  },
+
+  sections: {
+    projects: "Projects",
+    projectsNote: "The latest things I've built",
+    work: "Work",
+    education: "Education",
+  },
+
+  projects: [
+    {
+      id: "dakar",
+      name: "Historia del Dakar",
+      detail: "Interactive documentary on 50 years of rally",
+      note: "Text and photos move together as you scroll, in 3 languages.",
+      url: projectLinks.dakar,
+    },
+    {
+      id: "deltazero",
+      name: "DeltaZero",
+      detail: "Formula 1 telemetry and strategy",
+      note: "Telemetry for up to 5 drivers at once, with a circuit map.",
+      url: projectLinks.deltazero,
+    },
+    {
+      id: "kata",
+      name: "Kata (型)",
+      detail: "Library for books, games, movies and series",
+      note: "Everything I read, play and watch in one place.",
+      url: projectLinks.kata,
+    },
+  ],
+
+  work: [
+    {
+      id: "neural",
+      name: "Neural.ONE",
+      detail: "Software Developer",
+      right: "2025 – now",
+      url: NEURAL_URL,
+      logo: "/images/work/neural.png",
+      note: "≈5 h/week saved by automating ad trafficking · −60% errors in rich media banners",
+    },
+  ],
+
+  education: [
+    {
+      id: "daw",
+      name: "Web Application Development",
+      detail: "IES Gaspar Melchor de Jovellanos",
+      right: "2023 – 2025",
+      initials: "IES",
+    },
+    {
+      id: "langs",
+      name: "Languages",
+      detail: "Native Spanish · English B2",
+      right: "",
+      initials: "Aa",
+    },
+  ],
+
+  contact: {
     title: "Let's talk?",
-    description: "Open to new opportunities in product and engineering teams.",
-    email: "alvarolanga04@gmail.com",
-    remoteAvailability: "AVAILABLE REMOTELY",
-    indexTitle: "Index",
-    contactTitle: "Contact",
-    home: "Home",
-    backToTop: "Back to top",
-    madeIn: "Made in Madrid"
+    text: "Open to new opportunities in product teams, remote included.",
   },
 
-  // Greek mythology illustrations
-  myth: {
-    art: {
-      icarus: "Engraving of Icarus falling from the sky, by Hendrick Goltzius (1588)",
-      daedalus: "Engraving of Daedalus fitting wings to Icarus before teaching him to fly",
-      forge: "Engraving of Vulcan's forge, with smiths striking the anvil, by Francesco Primaticcio",
-      athena: "Engraving of Athena with spear and shield beside the Parthenon, above a sea of clouds at sunrise"
-    }
-  }
-} as const;
+  arts: [
+    { alt: "Engraving of Icarus falling from the sky, by Hendrick Goltzius (1588)", caption: "Icarus · Goltzius, 1588" },
+    { alt: "Engraving of Daedalus fitting wings to Icarus", caption: "Daedalus and Icarus" },
+    { alt: "Head of the Apollo Belvedere", caption: "Apollo Belvedere" },
+  ],
+  athena: "Engraving of Athena beside the Parthenon, above the clouds",
+};
 
 export type TranslationKeys = typeof es;
-export type Language = 'es' | 'en';
+export type Language = "es" | "en";
+export type BioPart = TranslationKeys["bio"][number][number];
+export type Row = (TranslationKeys["work"][number] | TranslationKeys["education"][number]) & {
+  url?: string;
+  logo?: string;
+  initials?: string;
+  note?: string;
+};

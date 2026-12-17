@@ -16,7 +16,7 @@ import {
 const hermesDisplay = Barlow_Condensed({
   variable: "--font-hermes",
   subsets: ["latin"],
-  weight: ["300", "600"],
+  weight: ["600", "700"],
   display: "swap",
 });
 
@@ -64,11 +64,11 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
   },
   robots: { index: true, follow: true },
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: "/avatar-icon.png", apple: "/avatar-icon.png" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f2f5ff",
+  themeColor: "#0000f2",
 };
 
 // Structured data for search engines and AI assistants: who this person is,
