@@ -37,11 +37,6 @@ const securityHeaders = [
 const DAKAR_ORIGIN = process.env.DAKAR_ORIGIN ?? "https://historiadeldakar.pages.dev";
 const DELTAZERO_ORIGIN = process.env.DELTAZERO_ORIGIN ?? "https://delta-zero.vercel.app";
 
-// Earlier designs, kept from the A/B vote on X: /a (the previous blue portfolio, git tag
-// "portfolio-a") now sends people to the home page; /b is still the minimal version
-// (repo Laanga/laanga-minimal, built with base "/b/" on Vercel).
-const MINIMAL_ORIGIN = process.env.MINIMAL_ORIGIN ?? "https://laanga-minimal.vercel.app";
-
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -49,7 +44,10 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/proyectos", destination: "/#projects", permanent: false },
-      { source: "/a", destination: "/", permanent: false },
+      // The A/B design vote on X is over: old links to /a and /b land on the home page.
+      // The earlier designs are archived, not served (git tag "portfolio-a", private repo
+      // Laanga/laanga-minimal).
+      ...["/a", "/a/:path*", "/b", "/b/:path*"].map((source) => ({ source, destination: "/", permanent: false })),
     ];
   },
   async rewrites() {
@@ -58,8 +56,6 @@ const nextConfig: NextConfig = {
       { source: "/proyectos/dakar/:path+", destination: `${DAKAR_ORIGIN}/:path+` },
       { source: "/proyectos/deltazero", destination: `${DELTAZERO_ORIGIN}/proyectos/deltazero` },
       { source: "/proyectos/deltazero/:path*", destination: `${DELTAZERO_ORIGIN}/proyectos/deltazero/:path*` },
-      { source: "/b", destination: `${MINIMAL_ORIGIN}/b/` },
-      { source: "/b/:path*", destination: `${MINIMAL_ORIGIN}/b/:path*` },
     ];
   },
   async headers() {
@@ -69,11 +65,6 @@ const nextConfig: NextConfig = {
         source: "/((?!proyectos/(?:dakar|deltazero)(?:/|$)).*)",
         headers: securityHeaders,
       },
-      // The archived minimal version stays out of search results (the home page is canonical)
-      ...["/b", "/b/:path*"].map((source) => ({
-        source,
-        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
-      })),
       // Keep the CVs (ES / EN) out of search engine indexes
       ...["/CV-Alvaro-Langa.pdf", "/CV-Alvaro-Langa-EN.pdf"].map((source) => ({
         source,

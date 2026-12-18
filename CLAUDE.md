@@ -30,7 +30,7 @@ Layout by width: phone/tablet stack the panel above the paper; from 1024 px the 
 
 `page.tsx` shows `Loader` (000→100 counter over the Creation of Adam hands, then the blue curtain lifts; Web Animations API, no animation library) and keeps the site `inert` until it finishes. The page's own CSS entrance (name rising, projects fading in) is paused under `.intro-wait` and starts when the curtain lifts. There is no smooth-scroll or GSAP anymore.
 
-The previous design (blue sections with Lenis + GSAP ScrollTrigger) is kept in git under the tag `portfolio-a`.
+The earlier designs from the A/B vote on X are archived, not served: `/a` and `/b` redirect to `/`. A (blue sections with Lenis + GSAP ScrollTrigger) is the git tag `portfolio-a`; B (minimal) is the private repo `Laanga/laanga-minimal`, whose Vercel project is paused.
 
 ### Internationalization
 
